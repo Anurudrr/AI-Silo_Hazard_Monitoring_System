@@ -31,4 +31,10 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+
+    // Shared secret used by the Java sensor gateway (java-sensor-gateway/)
+    'sensor' => [
+        'api_key' => env('SENSOR_API_KEY'),
+    ],
+
 ];

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\SensorIngestController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -17,3 +18,7 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
+
+// Java sensor gateway posts readings here (X-Api-Key header required)
+Route::post('/sensor-readings', [SensorIngestController::class, 'store'])
+    ->middleware('throttle:120,1');

@@ -10,5 +10,13 @@ class SensorData extends Model
     use HasFactory;
 
     protected $primaryKey = 'id';
+
+    protected $fillable = [
+        'entry_name',
+        'temp',
+        'humidity',
+        'co2',
+        'spoiled_in_days',
+    ];
     
 }
